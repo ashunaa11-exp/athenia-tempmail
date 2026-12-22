@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>Athenia TempMail</title>
+<meta name="description" content="Email sementara gratis: buat alamat, terima pesan dan kode OTP tanpa daftar.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div class="wrap"><div class="frame" id="frame">
+ <div id="welcome">
+  <div class="whead"><span class="wicon">A</span><span>Athenia TempMail</span></div>
+  <div class="wbody graph">
+   <span class="chip">Temp mail gratis</span>
+   <h1 class="wtitle">Welcome<br>to Athenia</h1>
+   <p class="wsub">Alamat email sementara, langsung aktif, tanpa daftar. Pesan dan kode OTP masuk otomatis ke inbox.</p>
+   <button class="btn primary" id="startBtn">Mulai</button>
+   <p class="whint">Geser ke kiri atau ketuk Mulai</p>
+  </div>
+ </div>
+
+ <div class="scroll" id="scroll">
+  <header class="topbar">
+   <div class="brand">Athenia TempMail</div>
+   <div class="tagline">Email sekali pakai</div>
+   <button class="btn primary" id="headNew">Alamat baru</button>
+  </header>
+
+  <div class="notice" id="notice"></div>
+  <div class="notice pinbanner" id="pinBanner">
+   <span>Inbox alamat ini terkunci PIN, jadi pesannya tidak bisa dibuka dari sini.</span>
+   <button class="btn primary" id="pinNewBtn">Buat alamat pengganti</button>
+  </div>
+
+  <!-- HOME -->
+  <main class="page" id="page-home">
+   <section class="hero graph">
+    <span class="chip">Temp mail gratis</span>
+    <h1 class="herotitle">Email sementara,<br>langsung pakai.</h1>
+    <p class="tutorial">1. Salin alamat email di bawah.<br>2. Pakai buat daftar akun atau minta kode OTP.<br>3. Email dan kode masuk otomatis ke tab Pesan.</p>
+   </section>
+   <section class="cell graph">
+    <div class="addrhead">
+     <h2 class="h2">Alamat kamu</h2><span class="chip" id="activeChip">Inbox dicek otomatis</span></div>
+    <div class="addr mono" id="addr">Membuat…</div>
+    <div class="btnrow">
+     <button class="btn primary" id="copyBtn">Salin</button>
+     <button class="btn" id="randomBtn">Alamat baru</button>
+    </div>
+    <button class="btn danger" id="deleteAddrBtn" style="width:100%;margin-top:10px">Hapus alamat</button>
+   </section>
+   <section class="cell">
+    <h2 class="h2">Alamat berikutnya</h2>
+    <label for="domainSel" style="margin-top:12px">Pilih domain</label>
+    <select id="domainSel"></select>
+    <button class="btn" id="customToggle" style="width:100%;margin-top:12px">Pakai nama sendiri</button>
+    <div id="customForm" style="display:none">
+     <label for="customName">Nama email</label>
+     <div class="customrow">
+      <input id="customName" placeholder="namakamu123" autocomplete="off" autocapitalize="none">
+      <span class="mono" id="customDomain" style="font-weight:700;white-space:nowrap">@mailto.plus</span>
+     </div>
+     <p class="hint">3–30 karakter, huruf kecil/angka, pemisah . - _ tunggal di tengah.</p>
+     <div class="errbox" id="nameErr" style="margin:0 0 12px"></div>
+     <button class="btn primary" id="useBtn" style="width:100%">Buat alamat ini</button>
+    </div>
+   </section>
+   <section class="jumpgrid">
+    <button class="jumpcell" id="jumpRiwayat"><span class="jumpnum" id="jumpRiwayatCount">0</span><span class="jumplabel">Alamat tersimpan</span></button>
+    <button class="jumpcell" id="jumpPesan"><span class="jumpnum" id="jumpPesanCount">0</span><span class="jumplabel">Pesan baru masuk</span></button>
+   </section>
+  </main>
+
+  <!-- RIWAYAT -->
+  <main class="page" id="page-riwayat" hidden>
+   <section class="hero graph">
+    <span class="chip">Tersimpan di perangkat ini</span>
+    <h1 class="herotitle">Riwayat Email</h1>
+    <p class="tutorial">Semua alamat yang pernah kamu buat di perangkat ini. Ketuk Lihat pesan untuk membuka inbox alamat itu.</p>
+   </section>
+   <section class="cell">
+    <div id="histList" style="display:grid;gap:12px"></div>
+   </section>
+  </main>
+
+  <!-- PESAN -->
+  <main class="page" id="page-pesan" hidden>
+   <section class="hero graph">
+    <span class="chip">Inbox per akun</span>
+    <h1 class="herotitle">Pesan Email</h1>
+    <label for="accountSel" style="margin-top:12px">Akun yang dibuka</label>
+    <select id="accountSel"></select>
+   </section>
+   <section class="cell" style="border-bottom:0">
+    <div id="listWrap">
+     <div class="inboxhead">
+      <h2 class="h2">Inbox akun ini</h2><span class="chip" id="newBadge" style="display:none"></span>
+      <button class="btn" id="refreshBtn">Refresh</button>
+     </div>
+     <p id="status"></p>
+     <div id="list"></div>
+    </div>
+    <div id="view" style="display:none">
+     <button class="btn" id="backBtn">Kembali ke inbox</button>
+     <h3 id="subject"></h3>
+     <p id="meta"></p>
+     <div class="otp" id="otp"></div>
+     <div class="links" id="links"></div>
+     <button class="btn" id="imgBtn" style="display:none;width:100%;margin-bottom:12px">Muat gambar di email ini</button>
+     <div class="bodybox" id="body"></div>
+     <button class="btn danger" id="deleteMailBtn" style="width:100%;margin-top:12px">Hapus email ini</button>
+    </div>
+   </section>
+  </main>
+ </div>
+
+ <!-- BOTTOM NAVBAR -->
+ <nav class="tabbar" id="tabbar" aria-label="Navigasi utama">
+  <span class="tabind" id="tabInd"></span>
+  <button class="tab on" id="tab-home" data-page="home">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg>
+   <span>Home</span>
+  </button>
+  <button class="tab" id="tab-riwayat" data-page="riwayat">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 5a8 8 0 1 1-1 6"/><path d="M3 4v6h6"/><path d="M12 8v5l3 2"/></svg>
+   <span>Riwayat</span>
+   <span class="tabbadge" id="badgeRiwayat" hidden></span>
+  </button>
+  <button class="tab" id="tab-pesan" data-page="pesan">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
+   <span>Pesan</span>
+   <span class="tabbadge" id="badgePesan" hidden></span>
+  </button>
+ </nav>
+</div></div>
+<script src="assets/core.js"></script><script src="assets/app.js"></script>
+</body></html>
